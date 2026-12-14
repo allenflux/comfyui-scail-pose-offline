@@ -1,4 +1,4 @@
-# ComfyUI-SCAIL-Pose · 接线图册
+# SCAIL Pose · 接线图册
 
 [返回节点索引](../readme.md#catalog)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `NLFModelLoader`　·　菜单 `SCAIL-Pose`
 
-```mermaid
-flowchart LR
-    N["NLF Model Loader"]
-    A["nlf_model · COMBO"] -->|必填| N
-    N -->|输出| Z["nlf_model · NLF_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NLF Model Loader · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,17 +30,7 @@ flowchart LR
 
 工作流标识 `NLFPredictPoses`　·　菜单 `SCAIL-Pose`
 
-```mermaid
-flowchart LR
-    N["NLF Predict Poses"]
-    A["nlf_model · NLF_MODEL<br/>images · IMAGE"] -->|必填| N
-    B["per_batch · INT<br/>num_aug · INT<br/>detector_threshold · FLOAT"] -->|可选| N
-    N -->|输出| Z["pose_results · NLFPRED<br/>bboxes · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NLF Predict Poses · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +48,7 @@ flowchart LR
 
 工作流标识 `ConvertOpenPoseKeypointsToDWPose`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Convert OpenPose Keypoints to DWPose"]
-    A["keypoints · POSE_KEYPOINT<br/>max_people · INT"] -->|必填| N
-    N -->|输出| Z["dw_poses · DWPOSES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Convert OpenPose Keypoints to DWPose · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,15 +62,7 @@ flowchart LR
 
 工作流标识 `PoseDetectionVitPoseToDWPose`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Pose Detection VitPose to DWPose"]
-    A["vitpose_model · POSEMODEL<br/>images · IMAGE"] -->|必填| N
-    N -->|输出| Z["dw_poses · DWPOSES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pose Detection VitPose to DWPose · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -110,17 +76,7 @@ flowchart LR
 
 工作流标识 `RenderNLFPoses`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Render NLF Poses"]
-    A["nlf_poses · NLFPRED<br/>width · INT<br/>height · INT"] -->|必填| N
-    B["dw_poses · DWPOSES<br/>ref_dw_pose · DWPOSES<br/>draw_face · BOOLEAN<br/>draw_hands · BOOLEAN<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Render NLF Poses · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,15 +99,7 @@ flowchart LR
 
 工作流标识 `SaveNLFPosesAs3D`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Save NLF Poses as 3D Animation"]
-    A["nlf_poses · NLFPRED<br/>filename_prefix · STRING<br/>fps · FLOAT<br/>cylinder_radius · FLOAT"] -->|必填| N
-    N -->|输出| Z["output_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save NLF Poses as 3D Animation · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
