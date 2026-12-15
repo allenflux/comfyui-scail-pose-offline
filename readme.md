@@ -1,49 +1,72 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="SCAIL Pose · 从人物动作序列提取并渲染三维姿态"></h1>
+# SCAIL Pose
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/154-pose-normalization.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把 OpenPose 或 ViTPose 的关键点整理为 DWPose 格式，也可使用 NLF 预测姿态。渲染结果用于检查动作，三维姿态可另行导出。
+## 简介
 
-## 使用示例
+把 OpenPose 或 ViTPose 的关键点整理为 DWPose 格式，也可使用 NLF 预测姿态。
 
-![加载姿态估计模型 → 输入人物动作序列 → 预测三维姿态 → 渲染并检查动作轨迹](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持将 OpenPose 和 ViTPose 关键点转为 DWPose 格式
+- 三维姿态预测同时返回人物边界框
+- 渲染时可分别控制面部和手部细节
+
+<a name="catalog"></a>
+
+[查看全部 6 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>预测并预览三维人体姿态</summary>
+
+从人物动作序列估计三维姿态，先渲染关键点检查运动轨迹，再导出姿态数据。已有二维关键点时，也能转换为下游所需的姿态格式。
+
+相关节点　[NLF Model Loader](docs-cn/ports-01.md#node-1) · [NLF Predict Poses](docs-cn/ports-01.md#node-2) · [Render NLF Poses](docs-cn/ports-01.md#node-5)
+
+![预测并预览三维人体姿态](docs-cn/art/workflow.svg)
+
+![NLF Model Loader 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>归一化姿态坐标</summary>
+
+将 `96 × 64` 画布上单人的 OpenPose 关键点 `(12, 32)` 转为 DWPose 归一化坐标。
+
+示例节点　[Convert OpenPose Keypoints to DWPose](docs-cn/ports-01.md#node-3)
+
+![归一化姿态坐标](docs-cn/art/node-003.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[归一化姿态坐标 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/154-pose-normalization.json)
+
+预览文本应包含 `0.125`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**6** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-scail-pose-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **NLF Model Loader**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `NLF Predict Poses`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [NLF Model Loader](docs-cn/ports-01.md#node-1) | `NLFModelLoader` | 1 / 0 | `NLF_MODEL` |
-| [NLF Predict Poses](docs-cn/ports-01.md#node-2) | `NLFPredictPoses` | 2 / 3 | `NLFPRED` · `BBOX` |
-| [Convert OpenPose Keypoints to DWPose](docs-cn/ports-01.md#node-3) | `ConvertOpenPoseKeypointsToDWPose` | 2 / 0 | `DWPOSES` |
-| [Pose Detection VitPose to DWPose](docs-cn/ports-01.md#node-4) | `PoseDetectionVitPoseToDWPose` | 2 / 0 | `DWPOSES` |
-| [Render NLF Poses](docs-cn/ports-01.md#node-5) | `RenderNLFPoses` | 3 / 7 | `IMAGE` · `MASK` |
-| [Save NLF Poses as 3D Animation](docs-cn/ports-01.md#node-6) | `SaveNLFPosesAs3D` | 4 / 0 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
